@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Premium steel gifting solutions — curated corporate and personal gifts from India's trusted steel retailer."/>
+<title>SteelGift — Premium Gifting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --steel: #2C3E50;
+    --steel-light: #3d5166;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #FAF8F4;
+    --warm-white: #F5F2EC;
+    --dark: #1A2332;
+    --charcoal: #2a2a2a;
+    --text-muted: #7a7a7a;
+    --text-body: #3d3d3d;
+    --border: rgba(201,168,76,0.2);
+    --shadow: 0 8px 40px rgba(26,35,50,0.12);
+    --radius: 4px;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+  img { display: block; width: 100%; object-fit: cover; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; border: none; outline: none; font-family: var(--font-body); }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--dark);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: center;
+    padding: 8px 24px;
+    display: flex; align-items: center; justify-content: center; gap: 32px;
+  }
+  .topbar span { display: flex; align-items: center; gap: 6px; }
+  .topbar .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,248,244,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--steel);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-body);
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width var(--transition);
+  }
+  .nav-links a:hover { color: var(--steel); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .nav-icon-btn {
+    position: relative;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition);
+    color: var(--steel);
+  }
+  .nav-icon-btn:hover { background: var(--warm-white); }
+  .nav-icon-btn svg { width: 20px; height: 20px; }
+  .cart-badge {
+    position: absolute; top: 4px; right: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--gold);
+    font-size: 9px; font-weight: 500;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-login {
+    background: var(--steel);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    transition: background var(--transition), transform var(--transition);
+  }
+  .btn-login:hover { background: var(--steel-light); transform: translateY(-1px); }
+
+  /* ── HERO BANNER SLIDER ── */
+  .hero {
+    position: relative;
+    height: 580px;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-slides { display: flex; height: 100%; transition: transform 0.7s cubic-bezier(0.77,0,0.175,1); }
+  .hero-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 200px;
+    opacity: 0.06;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    pointer-events: none;
+    user-select: none;
+  }
+  .slide-1 { background: linear-gradient(135deg, #1A2332 0%, #2C3E50 50%, #1a3048 100%); }
+  .slide-2 { background: linear-gradient(135deg, #2a1a10 0%, #3d2a18 50%, #1a1208 100%); }
+  .slide-3 { background: linear-gradient(135deg, #0d1a0d 0%, #1a2e1a 50%, #0d1f0d 100%); }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px;
+    max-width: 640px;
+    animation: heroIn 0.8s ease both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+  .hero-ctas { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+  }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    background: transparent;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* hero controls */
+  .hero-controls {
+    position: absolute; bottom: 32px; left: 80px;
+    display: flex; align-items: center; gap: 12px; z-index: 10;
+  }
+  .hero-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .hero-dot.active { width: 24px; border-radius: 3px; background: var(--gold); }
+  .hero-arrows {
+    position: absolute; bottom: 24px; right: 80px;
+    display: flex; gap: 8px; z-index: 10;
+  }
+  .hero-arrow {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .hero-arrow:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-image-panel {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 42%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-placeholder {
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.04);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px;
+    border-left: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-placeholder .ph-icon {
+    width: 80px; height: 80px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-placeholder svg { width: 36px; height: 36px; color: rgba(255,255,255,0.2); }
+  .hero-placeholder p { font-size: 12px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    background: var(--steel);
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 12px; letter-spacing: 0.06em;
+  }
+  .trust-item svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 40px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 20px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 500;
+    color: var(--steel);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 48px; }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--warm-white); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .cat-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--cream);
+    border: 1px solid rgba(44,62,80,0.08);
+    transition: all var(--transition);
+    group: true;
+  }
+  .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--border); }
+  .cat-image {
+    height: 160px;
+    background: var(--steel);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-image svg { width: 52px; height: 52px; color: rgba(255,255,255,0.15); }
+  .cat-image .cat-img-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+  }
+  .cat-image .cat-img-placeholder p { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; }
+  .cat-bg-1 { background: linear-gradient(135deg, #1A2332, #2C3E50); }
+  .cat-bg-2 { background: linear-gradient(135deg, #2a1810, #4a2e1a); }
+  .cat-bg-3 { background: linear-gradient(135deg, #0d1f0d, #1a3320); }
+  .cat-bg-4 { background: linear-gradient(135deg, #1a1230, #2e1f50); }
+  .cat-bg-5 { background: linear-gradient(135deg, #2a1020, #4a1c38); }
+  .cat-bg-6 { background: linear-gradient(135deg, #1a1a10, #2e2e18); }
+  .cat-info { padding: 16px 18px; }
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 500;
+    color: var(--steel); margin-bottom: 4px;
+  }
+  .cat-count { font-size: 12px; color: var(--text-muted); }
+  .cat-arrow {
+    position: absolute; bottom: 16px; right: 18px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all var(--transition);
+  }
+  .cat-card:hover .cat-arrow { opacity: 1; transform: scale(1); }
+  .cat-arrow svg { width: 12px; height: 12px; color: #fff; }
+
+  /* ── FILTERS BAR ── */
+  .filters-section { background: var(--cream); padding: 32px 40px; }
+  .filters-wrap {
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .filters-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-right: 8px; }
+  .filter-chip {
+    padding: 8px 18px;
+    border-radius: 24px;
+    border: 1px solid rgba(44,62,80,0.15);
+    font-size: 13px; color: var(--text-body);
+    background: #fff;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .filter-chip:hover, .filter-chip.active {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 500;
+  }
+  .price-filter {
+    display: flex; align-items: center; gap: 8px;
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .price-filter label { color: var(--text-muted); font-size: 12px; }
+  .price-filter select {
+    border: 1px solid rgba(44,62,80,0.15);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-body);
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* ── PRODUCTS GRID ── */
+  .products { background: var(--cream); padding-top: 8px; }
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid rgba(44,62,80,0.07);
+    overflow: hidden;
+    transition: all var(--transition);
+    position: relative;
+  }
+  .product-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .product-image {
+    height: 220px;
+    background: var(--warm-white);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .product-image svg { width: 64px; height: 64px; color: rgba(44,62,80,0.12); }
+  .product-image .ph-label {
+    position: absolute; bottom: 8px; left: 8px;
+    font-size: 10px; color: rgba(44,62,80,0.3); letter-spacing: 0.08em;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    padding: 4px 10px;
+    background: var(--steel);
+    color: #fff;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .product-badge.new { background: var(--gold); color: var(--dark); }
+  .product-wishlist {
+    position: absolute; top: 10px; right: 10px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition);
+    cursor: pointer;
+  }
+  .product-card:hover .product-wishlist { opacity: 1; }
+  .product-wishlist svg { width: 16px; height: 16px; color: var(--text-muted); }
+  .product-info { padding: 16px 18px 18px; }
+  .product-category { font-size: 11px; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 19px; font-weight: 500;
+    color: var(--steel);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .product-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--steel);
+  }
+  .product-price .old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; font-weight: 400; margin-left: 6px; }
+  .product-qty {
+    display: flex; align-items: center; gap: 0;
+    border: 1px solid rgba(44,62,80,0.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .qty-btn {
+    width: 28px; height: 28px;
+    background: var(--warm-white);
+    border: none; cursor: pointer;
+    font-size: 16px; color: var(--steel);
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition);
+  }
+  .qty-btn:hover { background: var(--border); }
+  .qty-val {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500;
+    border-left: 1px solid rgba(44,62,80,0.1);
+    border-right: 1px solid rgba(44,62,80,0.1);
+  }
+  .btn-add-cart {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--steel);
+    color: #fff;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: all var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-add-cart:hover { background: var(--steel-light); }
+  .btn-add-cart.added { background: #2d7a4f; }
+  .btn-add-cart svg { width: 14px; height: 14px; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  }
+  .wa-tooltip {
+    background: var(--dark);
+    color: #fff;
+    font-size: 12px; padding: 8px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transform: translateX(8px);
+    transition: all var(--transition);
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+  .wa-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .wa-btn:hover { transform: scale(1.08); box-shadow: 0 8px 32px rgba(37,211,102,0.45); }
+  .wa-btn svg { width: 28px; height: 28px; color: #fff; }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--steel);
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-left .section-label { color: var(--gold-light); }
+  .about-left .section-label::before { background: var(--gold-light); }
+  .about-left .section-title { color: #fff; }
+  .about-left p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 28px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 600;
+    color: var(--gold-light); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; }
+  .about-right {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    transition: all var(--transition);
+  }
+  .contact-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,168,76,0.3); }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 20px; height: 20px; color: var(--gold-light); }
+  .contact-info p { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 2px; letter-spacing: 0.06em; }
+  .contact-info a { font-size: 14px; color: #fff; font-weight: 400; transition: color var(--transition); }
+  .contact-info a:hover { color: var(--gold-light); }
+  .wa-community-btn {
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.25);
+    border-radius: 8px;
+    padding: 16px 24px;
+    display: flex; align-items: center; gap: 16px;
+    color: #fff;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .wa-community-btn:hover { background: rgba(37,211,102,0.2); border-color: rgba(37,211,102,0.4); }
+  .wa-community-btn svg { width: 24px; height: 24px; color: #25D366; flex-shrink: 0; }
+  .wa-community-btn span { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .wa-community-btn strong { display: block; font-size: 14px; font-weight: 500; color: #fff; }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(26,35,50,0.5);
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--transition);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: auto; }
+  .cart-drawer {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: min(400px, 95vw);
+    background: var(--cream);
+    z-index: 301;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid rgba(44,62,80,0.08);
+  }
+  .cart-head h2 {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 500; color: var(--steel);
+  }
+  .cart-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--warm-white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+  .cart-close:hover { background: rgba(44,62,80,0.1); }
+  .cart-close svg { width: 18px; height: 18px; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-item {
+    display: flex; gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(44,62,80,0.06);
+  }
+  .cart-item-img {
+    width: 64px; height: 64px;
+    background: var(--warm-white);
+    border-radius: 4px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-item-img svg { width: 28px; height: 28px; color: rgba(44,62,80,0.2); }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: var(--font-display); font-size: 15px; color: var(--steel); margin-bottom: 2px; }
+  .cart-item-cat { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .cart-item-row { display: flex; align-items: center; justify-content: space-between; }
+  .cart-item-price { font-weight: 500; color: var(--steel); font-size: 14px; }
+  .cart-foot {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(44,62,80,0.08);
+    background: #fff;
+  }
+  .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .cart-total span { font-size: 13px; color: var(--text-muted); }
+  .cart-total strong { font-family: var(--font-display); font-size: 22px; color: var(--steel); }
+  .btn-checkout {
+    width: 100%;
+    background: var(--steel);
+    color: #fff;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px;
+    border-radius: var(--radius);
+    transition: background var(--transition);
+  }
+  .btn-checkout:hover { background: var(--steel-light); }
+  .cart-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; height: 100%;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .cart-empty svg { width: 48px; height: 48px; opacity: 0.3; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 40px 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { margin-bottom: 16px; display: block; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 240px; }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.4); transition: color var(--transition); }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { height: auto; min-height: 480px; }
+    .hero-content { padding: 60px 24px; }
+    .hero-image-panel { display: none; }
+    .hero-controls { left: 24px; }
+    .hero-arrows { right: 24px; }
+    section { padding: 60px 20px; }
+    .filters-section { padding: 24px 20px; }
+    .about-strip { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .trust-strip { gap: 20px; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span><span class="dot"></span>Free shipping on orders above ₹999</span>
+  <span><span class="dot"></span>Bulk corporate gifting available</span>
+  <span><span class="dot"></span>100% genuine steel products</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Steel<span>Gift</span></div>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <!-- Search -->
+    <button class="nav-icon-btn" aria-label="Search">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" stroke-width="1.5"/>
+        <path d="M21 21l-4.35-4.35" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <!-- Cart -->
+    <button class="nav-icon-btn" id="cartToggle" aria-label="Cart">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke-width="1.5"/>
+        <line x1="3" y1="6" x2="21" y2="6" stroke-width="1.5"/>
+        <path d="M16 10a4 4 0 01-8 0" stroke-width="1.5"/>
+      </svg>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+    <a href="/auth" class="btn-login">Login / Sign Up</a>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero" style="padding:0">
+  <div class="hero-slides" id="heroSlides">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide slide-1">
+      <div class="hero-bg">STEEL</div>
+      <div class="hero-content">
+        <div class="hero-tag">New Collection 2024</div>
+        <h1 class="hero-title">Premium Gifts <br>Crafted in <em>Steel</em></h1>
+        <p class="hero-desc">Thoughtfully curated gifting solutions for every occasion — from corporate milestones to personal celebrations. Built to last, designed to impress.</p>
+        <div class="hero-ctas">
+          <a href="#products" class="btn-primary">Shop Now</a>
+          <a href="#categories" class="btn-outline">View Categories</a>
+        </div>
+      </div>
+      <div class="hero-image-panel">
+        <div class="hero-placeholder">
+          <div class="ph-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/>
+              <polyline points="21 15 16 10 5 21" stroke-width="1"/>
+            </svg>
+          </div>
+          <p>REPLACE WITH PRODUCT IMAGE</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide slide-2">
+      <div class="hero-bg">GIFT</div>
+      <div class="hero-content">
+        <div class="hero-tag">Corporate Gifting</div>
+        <h1 class="hero-title">Bulk Orders <br>for <em>Every Budget</em></h1>
+        <p class="hero-desc">From ₹50 to ₹5000+ — find the perfect gift for your team, clients, and partners. Volume discounts available on orders of 50+.</p>
+        <div class="hero-ctas">
+          <a href="#products" class="btn-primary">Explore Bulk</a>
+          <a href="https://wa.me/91XXXXXXXXXX" class="btn-outline">WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="hero-image-panel">
+        <div class="hero-placeholder">
+          <div class="ph-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/>
+              <polyline points="21 15 16 10 5 21" stroke-width="1"/>
+            </svg>
+          </div>
+          <p>REPLACE WITH PRODUCT IMAGE</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide slide-3">
+      <div class="hero-bg">CARE</div>
+      <div class="hero-content">
+        <div class="hero-tag">Festive Season</div>
+        <h1 class="hero-title">Celebrate Every <br><em>Milestone</em></h1>
+        <p class="hero-desc">Diwali, New Year, anniversaries — our curated gift sets make every celebration memorable with lasting quality steel products.</p>
+        <div class="hero-ctas">
+          <a href="#products" class="btn-primary">Festive Gifts</a>
+          <a href="#about" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-image-panel">
+        <div class="hero-placeholder">
+          <div class="ph-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/>
+              <polyline points="21 15 16 10 5 21" stroke-width="1"/>
+            </svg>
+          </div>
+          <p>REPLACE WITH PRODUCT IMAGE</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- Dots -->
+  <div class="hero-controls" id="heroDots">
+    <div class="hero-dot active" data-i="0"></div>
+    <div class="hero-dot" data-i="1"></div>
+    <div class="hero-dot" data-i="2"></div>
+  </div>
+  <!-- Arrows -->
+  <div class="hero-arrows">
+    <button class="hero-arrow" id="heroPrev" aria-label="Previous">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="hero-arrow" id="heroNext" aria-label="Next">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+    100% Genuine Products
+  </div>
+  <div class="trust-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Pan-India Delivery
+  </div>
+  <div class="trust-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Secure Payments
+  </div>
+  <div class="trust-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Easy Returns
+  </div>
+  <div class="trust-item">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Bulk Corporate Orders
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories fade-up" id="categories">
+  <div class="section-label">Browse by type</div>
+  <div class="products-header">
+    <div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-sub">Find the perfect gift across our curated collections</p>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-image cat-bg-1">
+        <div class="cat-img-placeholder">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-width="1"/></svg>
+          <p>ADD IMAGE</p>
+        </div>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Bleached</div>
+        <div class="cat-count">24 products</div>
+      </div>
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-image cat-bg-2">
+        <div class="cat-img-placeholder">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10" stroke-width="1"/></svg>
+          <p>ADD IMAGE</p>
+        </div>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Bold</div>
+        <div class="cat-count">18 products</div>
+      </div>
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-image cat-bg-3">
+        <div class="cat-img-placeholder">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" stroke-width="1"/></svg>
+          <p>ADD IMAGE</p>
+        </div>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Storage</div>
+        <div class="cat-count">31 products</div>
+      </div>
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-image cat-bg-4">
+        <div class="cat-img-placeholder">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-width="1"/></svg>
+          <p>ADD IMAGE</p>
+        </div>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Décor</div>
+        <div class="cat-count">15 products</div>
+      </div>
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-image cat-bg-5">
+        <div class="cat-img-placeholder">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-width="1"/></svg>
+          <p>ADD IMAGE</p>
+        </div>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Gifting Sets</div>
+        <div class="cat-count">22 products</div>
+      </div>
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-image cat-bg-6">
+        <div class="cat-img-placeholder">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-width="1"/></svg>
+          <p>ADD IMAGE</p>
+        </div>
+      </div>
+      <div class="cat-info">
+        <div class="cat-name">Corporate</div>
+        <div class="cat-count">40 products</div>
+      </div>
+      <div class="cat-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-section">
+  <div class="filters-wrap">
+    <span class="filters-label">Filter by:</span>
+    <div class="filter-chip active" onclick="filterProducts('all')">All</div>
+    <div class="filter-chip" onclick="filterProducts('bleached')">Bleached</div>
+    <div class="filter-chip" onclick="filterProducts('bold')">Bold</div>
+    <div class="filter-chip" onclick="filterProducts('storage')">Storage</div>
+    <div class="filter-chip" onclick="filterProducts('decor')">Décor</div>
+    <div class="filter-chip" onclick="filterProducts('sets')">Gifting Sets</div>
+    <div class="filter-chip" onclick="filterProducts('corporate')">Corporate</div>
+    <div class="price-filter">
+      <label>Price range:</label>
+      <select id="priceFilter" onchange="applyPriceFilter()">
+        <option value="all">All prices</option>
+        <option value="under50">Under ₹50</option>
+        <option value="50-200">₹50 – ₹200</option>
+        <option value="200-500">₹200 – ₹500</option>
+        <option value="500plus">Above ₹500</option>
+      </select>
+      <select id="qtyFilter">
+        <option value="all">Any quantity</option>
+        <option value="1">1 piece</option>
+        <option value="set">Set of 2–6</option>
+        <option value="bulk">Bulk (50+)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products fade-up" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Our collection</div>
+      <h2 class="section-title">Featured Products</h2>
+    </div>
+    <a href="/shop" style="font-size:13px;color:var(--gold);letter-spacing:0.08em;display:flex;align-items:center;gap:6px">
+      View all
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <!-- Product 1 -->
+    <div class="product-card" data-category="storage" data-price="350">
+      <div class="product-image">
+        <div class="ph-label">ADD PRODUCT IMAGE</div>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/><polyline points="21 15 16 10 5 21" stroke-width="1"/></svg>
+        <span class="product-badge new">New</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Storage</div>
+        <div class="product-name">Classic Steel Casserole</div>
+        <div class="product-desc">Premium grade stainless steel with insulated lid. Perfect for gifting.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">₹350 <span class="old">₹420</span></div>
+          </div>
+          <div class="product-qty">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart(this,'Classic Steel Casserole','Storage','₹350')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card" data-category="bleached" data-price="120">
+      <div class="product-image">
+        <div class="ph-label">ADD PRODUCT IMAGE</div>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/><polyline points="21 15 16 10 5 21" stroke-width="1"/></svg>
+        <span class="product-badge">Popular</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bleached</div>
+        <div class="product-name">Matte Finish Tumbler Set</div>
+        <div class="product-desc">Set of 6 bleached-finish steel tumblers. Dishwasher safe, rust-proof.</div>
+        <div class="product-footer">
+          <div><div class="product-price">₹120</div></div>
+          <div class="product-qty">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart(this,'Matte Finish Tumbler Set','Bleached','₹120')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card" data-category="bold" data-price="750">
+      <div class="product-image">
+        <div class="ph-label">ADD PRODUCT IMAGE</div>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/><polyline points="21 15 16 10 5 21" stroke-width="1"/></svg>
+        <span class="product-badge new">New</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bold</div>
+        <div class="product-name">Hammered Jug & Glasses</div>
+        <div class="product-desc">Bold hammered texture jug with 4 glasses. Ideal for anniversary gifts.</div>
+        <div class="product-footer">
+          <div><div class="product-price">₹750 <span class="old">₹900</span></div></div>
+          <div class="product-qty">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart(this,'Hammered Jug & Glasses','Bold','₹750')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card" data-category="sets" data-price="499">
+      <div class="product-image">
+        <div class="ph-label">ADD PRODUCT IMAGE</div>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/><polyline points="21 15 16 10 5 21" stroke-width="1"/></svg>
+        <span class="product-badge">Best Seller</span>
+        <button class="product-wishlist">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Gifting Sets</div>
+        <div class="product-name">Festive Gift Hamper</div>
+        <div class="product-desc">Curated 5-piece steel set in a premium box. Ready for gifting, no wrapping needed.</div>
+        <div class="product-footer">
+          <div><div class="product-price">₹499 <span class="old">₹599</span></div></div>
+          <div class="product-qty">
+            <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+          </div>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart(this,'Festive Gift Hamper','Gifting Sets','₹499')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT + CONTACT -->
+<section class="about-strip fade-up" id="about">
+  <div class="about-left">
+    <div class="section-label">Our story</div>
+    <h2 class="section-title" style="color:#fff">Trusted Steel Gifting Since 1998</h2>
+    <p>We are a family-run steel retail and gifting company based in India, serving customers across tier one, two, and three cities. Our products combine the durability of premium-grade steel with thoughtful design for every occasion.</p>
+    <p>From a single store to a pan-India gifting platform — our mission has always been the same: bring quality that lasts.</p>
+    <div class="about-stats">
+      <div class="stat-item"><div class="stat-num">25+</div><div class="stat-label">Years in business</div></div>
+      <div class="stat-item"><div class="stat-num">50k+</div><div class="stat-label">Happy customers</div></div>
+      <div class="stat-item"><div class="stat-num">150+</div><div class="stat-label">Products available</div></div>
+      <div class="stat-item"><div class="stat-num">28</div><div class="stat-label">States served</div></div>
+    </div>
+  </div>
+  <div class="about-right" id="contact">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-width="1.5"/></svg>
+      </div>
+      <div class="contact-info">
+        <p>Call us directly</p>
+        <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="1.5"/></svg>
+      </div>
+      <div class="contact-info">
+        <p>Email us</p>
+        <a href="mailto:hello@steelgift.in">hello@steelgift.in</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-width="1.5"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="1.5"/></svg>
+      </div>
+      <div class="contact-info">
+        <p>Visit our store</p>
+        <a href="#">123, Steel Market, Mumbai — 400001</a>
+      </div>
+    </div>
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%2C+I+want+to+join+your+community" class="wa-community-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <div>
+        <strong>Join our WhatsApp Community</strong>
+        <span>Get exclusive offers, new arrivals & updates</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Steel<span>Gift</span></div>
+      <p>Premium steel gifting solutions for every occasion — curated with care, delivered with love across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Bleached Collection</a></li>
+        <li><a href="#">Bold Series</a></li>
+        <li><a href="#">Storage Products</a></li>
+        <li><a href="#">Gifting Sets</a></li>
+        <li><a href="#">Corporate Orders</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="https://wa.me/91XXXXXXXXXX">WhatsApp Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 SteelGift. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,0.2)">Made with care in India 🇮🇳</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">Chat with us on WhatsApp</div>
+  <a href="https://wa.me/91XXXXXXXXXX" class="wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-checkout" onclick="window.location.href='/checkout'">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<script>
+// ── HERO SLIDER ──
+let currentSlide = 0;
+const slides = document.getElementById('heroSlides');
+const dots = document.querySelectorAll('.hero-dot');
+const totalSlides = 3;
+let autoSlide;
+
+function goToSlide(n) {
+  currentSlide = (n + totalSlides) % totalSlides;
+  slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+document.getElementById('heroNext').onclick = () => { goToSlide(currentSlide + 1); resetAuto(); };
+document.getElementById('heroPrev').onclick = () => { goToSlide(currentSlide - 1); resetAuto(); };
+dots.forEach(d => d.addEventListener('click', () => { goToSlide(+d.dataset.i); resetAuto(); }));
+function startAuto() { autoSlide = setInterval(() => goToSlide(currentSlide + 1), 4500); }
+function resetAuto() { clearInterval(autoSlide); startAuto(); }
+startAuto();
+
+// ── FILTERS ──
+function filterProducts(cat) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+  });
+}
+function applyPriceFilter() {
+  const val = document.getElementById('priceFilter').value;
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    const p = +card.dataset.price;
+    let show = true;
+    if (val === 'under50') show = p < 50;
+    else if (val === '50-200') show = p >= 50 && p <= 200;
+    else if (val === '200-500') show = p > 200 && p <= 500;
+    else if (val === '500plus') show = p > 500;
+    card.style.display = show ? '' : 'none';
+  });
+}
+
+// ── QUANTITY ──
+function changeQty(btn, delta) {
+  const valEl = btn.parentElement.querySelector('.qty-val');
+  let v = Math.max(1, +valEl.textContent + delta);
+  valEl.textContent = v;
+}
+
+// ── CART ──
+let cartItems = [];
+function addToCart(btn, name, category, price) {
+  const qty = +btn.closest('.product-info').querySelector('.qty-val').textContent;
+  const existing = cartItems.find(i => i.name === name);
+  if (existing) existing.qty += qty;
+  else cartItems.push({ name, category, price, qty });
+  btn.classList.add('added');
+  btn.innerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Added!`;
+  setTimeout(() => {
+    btn.classList.remove('added');
+    btn.innerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg> Add to Cart`;
+  }, 1800);
+  renderCart();
+  document.getElementById('cartCount').textContent = cartItems.reduce((a, i) => a + i.qty, 0);
+  openCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const foot = document.getElementById('cartFoot');
+  if (!cartItems.length) {
+    container.innerHTML = `<div class="cart-empty"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:48px;height:48px;opacity:0.3"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5" stroke-linecap="round"/></svg><p>Your cart is empty</p></div>`;
+    foot.style.display = 'none'; return;
+  }
+  foot.style.display = '';
+  let total = 0;
+  container.innerHTML = cartItems.map(item => {
+    const p = parseInt(item.price.replace('₹','').replace(',',''));
+    total += p * item.qty;
+    return `<div class="cart-item">
+      <div class="cart-item-img"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:28px;height:28px;color:rgba(44,62,80,0.2)"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1"/><circle cx="8.5" cy="8.5" r="1.5" stroke-width="1"/><polyline points="21 15 16 10 5 21" stroke-width="1"/></svg></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-cat">${item.category}</div>
+        <div class="cart-item-row">
+          <span class="cart-item-price">${item.price} × ${item.qty}</span>
+          <button onclick="removeCartItem('${item.name}')" style="font-size:11px;color:var(--text-muted);background:none;border:none;cursor:pointer;letter-spacing:0.06em">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+}
+
+function removeCartItem(name) {
+  cartItems = cartItems.filter(i => i.name !== name);
+  renderCart();
+  document.getElementById('cartCount').textContent = cartItems.reduce((a, i) => a + i.qty, 0);
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+document.getElementById('cartToggle').onclick = () => {
+  if (document.getElementById('cartDrawer').classList.contains('open')) closeCart();
+  else openCart();
+};
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
